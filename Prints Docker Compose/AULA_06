@@ -1,0 +1,26 @@
+Um colega clonou o seu repositório. Que arquivos ele precisa e quais comandos ele roda para ter o sistema funcionando?
+
+RESPOSTA:
+
+Arquivos necessários: app.py, requirements.txt, Dockerfile, compose.yaml e .env.exemplo. O .env não vem no clone, porque está no .gitignore e guarda senhas.
+Comandos necessários: 
+    git clone <url-do-repositorio>
+    cd <pasta-do-projeto>
+    cp .env.exemplo .env
+    docker compose up -d --build
+
+
+DESAFIO 3 - INVESTIGANDO PROBLEMAS
+
+SITUAÇÃO A:
+Problema de Formatação - Normalmente é gerado pelo uso inadequado do TAB na indentação. O YAML só aceita espaços para indentar, e o caractere de tab não é válido ali.
+Correção - Trocar os tabs por espaços (2 espaços por nível) na linha 3 e nas vizinhas.
+
+SITUAÇÃO B:
+Problema de Nome -  O Compose usa o nome do serviço como hostname na rede interna. No compose.yaml o serviço se chama db, mas a URL aponta para banco, que não existe,
+então o DNS não resolve.
+Correção - usar o nome real do serviço na URL: DATABASE_URL=postgresql://postgres:senha123@db:5432/visitas
+
+SITUAÇÃO C:
+Problema de comando com uma letra a mais - O colega rodou docker compose down -v em vez de docker compose down. A flag -v remove os volumes declarados no Compose, e como o volume dados-db guarda os dados do Postgres, o contador foi apagado junto. Na próxima subida, o banco nasceu vazio e a contagem recomeçou do 1.
+Correção - passar a usar docker compose down (sem -v), que remove os containers e preserva os dados.
